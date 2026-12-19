@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Ugnok Fashion Admin</title>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--g:#0fb567;--gd:#05693a;--pk:#ff3e78;--yl:#ffc83d;--vi:#6c3bf5;--ink:#1b1030;--bg:#fff8f0;--mut:#6b5f7a;--ln:#f0e3d6;--bad:#c0204f}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Plus Jakarta Sans",system-ui,sans-serif}
+:focus-visible{outline:3px solid var(--vi);outline-offset:2px}
+.top{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;background:var(--ink);padding:calc(10px + env(safe-area-inset-top,0px)) 16px 10px}
+.logo{font:800 24px Unbounded,sans-serif;color:var(--g)}.logo small{font:800 10px "Plus Jakarta Sans",sans-serif;color:var(--pk);margin-left:6px;letter-spacing:.28em}
+main{max-width:720px;margin:0 auto;padding:16px 16px calc(100px + env(safe-area-inset-bottom,0px))}
+h1,h2{margin:0;font-family:Unbounded,sans-serif}h1{font-size:22px;margin-bottom:12px}h2{font-size:16px;margin:24px 0 10px}
+.card{background:#fff;border:2px solid var(--ink);border-radius:22px;padding:16px;box-shadow:4px 4px 0 var(--ink)}
+.narrow{max-width:380px;margin:24px auto}
+.hero{position:relative;overflow:hidden;color:#fff;border-radius:26px;padding:22px;font-weight:700;background:linear-gradient(135deg,var(--vi),var(--pk) 62%,var(--yl))}
+.hero:after{content:"";position:absolute;width:150px;height:150px;border-radius:50%;background:rgba(255,255,255,.2);right:-40px;top:-40px}
+.hero b{position:relative;display:block;font:800 36px Unbounded,sans-serif;margin-top:2px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.stat{border:2px solid var(--ink);border-radius:18px;padding:12px;box-shadow:3px 3px 0 var(--ink);background:var(--yl)}
+.stat:nth-child(2){background:#ffd3e0}.stat:nth-child(3){background:#c9f5de}.stat:nth-child(4){background:#e0d6ff}
+.stat b{display:block;font:800 26px Unbounded,sans-serif}.stat span{font-size:13px;font-weight:700}
+.row{display:flex;justify-content:space-between;gap:10px;align-items:center;background:#fff;border:2px solid var(--ln);border-radius:18px;padding:12px;margin-bottom:10px}
+.row.col{flex-direction:column;align-items:stretch}
+.m b{font-weight:800}.m small{display:block;color:var(--mut)}.r{text-align:right}.r small{display:block;color:var(--mut)}
+.acts{display:flex;gap:8px;flex-wrap:wrap}
+ul{margin:6px 0 0;padding-left:18px;color:var(--mut);font-size:13px}
+a{color:var(--vi);font-weight:700}
+label{display:block;font-weight:700;font-size:13px;color:var(--mut);margin-bottom:10px}
+input,select{display:block;width:100%;margin-top:4px;padding:12px;border:2px solid var(--ln);border-radius:14px;background:#fff;color:var(--ink);font:inherit;font-size:16px}
+.edit{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.edit label{margin:0}
+.btn{border:2px solid var(--ink);border-radius:99px;background:var(--g);color:#fff;font-family:inherit;font-weight:800;font-size:15px;min-height:46px;padding:0 18px;cursor:pointer}
+.btn.sm{min-height:40px;padding:0 14px;font-size:14px}.btn.solid{background:var(--pk);border-color:var(--pk)}.btn.no{background:#fff;color:var(--bad);border-color:var(--bad)}
+.btn.wide{width:100%}.btn:disabled{opacity:.4;cursor:not-allowed}.ghost{background:var(--yl);color:var(--ink)}
+.warn{color:#a15c00;font-weight:800}.ok{color:var(--gd);font-weight:800}.err{color:var(--bad);font-weight:700;min-height:20px;margin:8px 0 0}
+#note{margin:0 0 12px;padding:10px 14px;border-radius:14px;border:2px solid var(--g);background:#e9fbf1;color:var(--gd);font-weight:700}#note.bad{border-color:var(--bad);background:#ffe3ea;color:var(--bad)}
+@keyframes up{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+@keyframes popin{0%{opacity:0;transform:scale(.85) translateY(14px)}70%{transform:scale(1.03)}100%{opacity:1;transform:none}}
+@keyframes shake{0%,100%{transform:none}20%{transform:translateX(-7px) rotate(-6deg)}40%{transform:translateX(7px) rotate(6deg)}60%{transform:translateX(-5px) rotate(-3deg)}80%{transform:translateX(5px) rotate(3deg)}}
+@keyframes bump{50%{transform:scale(1.35)}}
+@keyframes fade{from{opacity:0}}
+.shake{animation:shake .5s}.bump,.beat{animation:bump .35s}
+@keyframes ring{0%,100%{transform:none}25%{transform:rotate(-18deg)}50%{transform:rotate(16deg)}75%{transform:rotate(-8deg)}}
+#app section:not([hidden]){animation:up .35s both}.nw{animation:popin .5s both}#note{animation:up .3s both}
+.btn,nav button{transition:transform .15s}.btn:active,nav button:active{transform:scale(.92)}
+nav button span.shake{animation:ring .7s}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+.empty{color:var(--mut);padding:8px 2px}
+.th{width:56px;height:70px;object-fit:cover;border-radius:12px;flex:none;background:#ffd3e0}
+label.btn{display:inline-flex;align-items:center;justify-content:center;margin:0;color:#fff}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:5;display:grid;grid-template-columns:repeat(5,1fr);gap:2px;background:#fff;border-top:2px solid var(--ink);padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px))}
+nav button{position:relative;border:0;background:none;border-radius:14px;min-height:54px;padding:4px 0;font:inherit;font-size:11px;font-weight:800;color:var(--mut);cursor:pointer}
+nav button span{display:block;font-size:20px;line-height:1.2}
+nav button[aria-pressed=true]{color:var(--pk)}
+nav i{font-style:normal;position:absolute;top:2px;left:56%;background:var(--pk);color:#fff;border-radius:99px;min-width:20px;height:20px;padding:0 5px;font-size:11px;display:inline-flex;align-items:center;justify-content:center}
+</style>
+</head>
+<body>
+<header class="top"><div class="logo">UGNOK<small>FASHION</small></div><div style="display:flex;gap:8px"><button id="snd" class="btn sm ghost" aria-label="Toggle sound">🔊</button><button id="out" class="btn sm ghost" hidden>Log out</button></div></header>
+<main>
+<section id="login" class="card narrow">
+<h1>Admin 🔐</h1>
+<form id="lf"><label>Passcode<input name="pw" type="password" autocomplete="off" required></label>
+<button class="btn wide" type="submit">Open admin</button></form>
+<p id="lerr" class="err" role="alert"></p>
+</section>
+
+<div id="app" hidden>
+<p id="note" role="status" hidden></p>
+
+<section id="t-dash">
+<div class="hero">Today’s sales<b id="sales">₹0</b></div>
+<div class="grid" id="stats"></div>
+<h2>Latest orders</h2><div id="recent"></div>
+</section>
+
+<section id="t-prod" hidden>
+<h1>Add product</h1>
+<form id="pf" class="card">
+<label>Product name<input name="pn" required maxlength="60"></label>
+<label>Photo (optional)<input name="pi" type="file" accept="image/*"></label>
+<label>Category<select name="pc"><option>Women</option><option>Men</option><option>Festive</option></select></label>
+<div class="edit"><label>Price ₹<input name="pp" type="number" min="1" required></label><label>Stock<input name="ps" type="number" min="0" required></label><label>Offer %<input name="po" type="number" min="0" max="90" value="0"></label></div>
+<button class="btn wide" type="submit">Add product</button>
+</form>
+<h2>All products</h2><div id="plist"></div>
+</section>
+
+<section id="t-ord" hidden>
+<h1>Order confirmation</h1>
+<h2>Waiting for confirmation</h2><div id="wait"></div>
+<h2>Confirmed orders</h2><div id="done"></div>
+</section>
+
+<section id="t-usr" hidden>
+<h1>New user registrations</h1><p class="mut" id="ucount"></p><div id="ulist"></div>
+</section>
+
+<section id="t-cus" hidden>
+<h1>Customer details</h1><div id="clist"></div>
+</section>
+</div>
+</main>
+<nav id="nav" hidden>
+<button data-t="dash" aria-pressed="true"><span>🏠</span>Home</button>
+<button data-t="prod" aria-pressed="false"><span>👗</span>Products</button>
+<button data-t="ord" aria-pressed="false"><span>📦</span>Orders<i id="bd" hidden></i></button>
+<button data-t="cus" aria-pressed="false"><span>👤</span>Customers</button>
+<button data-t="usr" aria-pressed="false"><span>🆕</span>Sign-ups<i id="ub" hidden></i></button>
+</nav>
+
+<script>
+
+const $=i=>document.getElementById(i);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const rs=n=>"₹"+Number(n||0).toLocaleString("en-IN");
+const pr=p=>Math.round(p.price*(1-(p.offer||0)/100));
+const day=t=>new Date(t).toDateString()===new Date().toDateString();
+const fdt=t=>new Date(t).toLocaleString("en-IN",{day:"numeric",month:"short",hour:"numeric",minute:"2-digit"});
+const fd=t=>new Date(t).toLocaleDateString("en-IN",{day:"numeric",month:"short"});
+const itx=o=>(o.items||[]).map(i=>i.n+" × "+i.q).join(", ");
+const empty=t=>`<p class="empty">${t}</p>`;
+const ST=["Confirmed","Packed","Delivered","Cancelled"];
+let P=[],O=[],U=[],db,started=false;
+
+function note(t,bad){const n=$("note");n.textContent=t;n.hidden=!t;n.className=bad?"bad":""}
+const er=x=>note("Couldn’t save: "+((x&&x.message)||"check your connection"),1);
+function shrink(file){return new Promise((res,rej)=>{const r=new FileReader();r.onerror=()=>rej(new Error("Couldn’t read the photo"));r.onload=()=>{const im=new Image();im.onerror=()=>rej(new Error("That file isn’t a photo"));im.onload=()=>{const k=Math.min(1,640/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext("2d").drawImage(im,0,0,c.width,c.height);res(c.toDataURL("image/jpeg",.72))};im.src=r.result};r.readAsDataURL(file)})}
+let seen=null;
+const lj=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}};
+var AC=null,muted=lj("ugnok_mute",0);
+function snd(k){if(muted)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state==="suspended")AC.resume();var n=AC.currentTime,q={
+tap:[[800,0,.05]],add:[[660,0,.09],[990,.07,.13]],rem:[[500,0,.08],[330,.07,.12]],heart:[[784,0,.08],[1047,.07,.16]],open:[[320,0,.1],[480,.08,.14]],
+ok:[[523,0,.14],[659,.12,.14],[784,.24,.14],[1047,.36,.4]],err:[[190,0,.16,"sawtooth"],[150,.15,.22,"sawtooth"]],
+bell:[[880,0,.4],[660,.32,.6]],user:[[523,0,.12],[784,.1,.3]]}[k]||[];
+q.forEach(function(s){var o=AC.createOscillator(),g=AC.createGain();o.type=s[3]||"sine";o.frequency.value=s[0];g.gain.setValueAtTime(.0001,n+s[1]);g.gain.exponentialRampToValueAtTime(.16,n+s[1]+.01);g.gain.exponentialRampToValueAtTime(.0001,n+s[1]+s[2]);o.connect(g);g.connect(AC.destination);o.start(n+s[1]);o.stop(n+s[1]+s[2]+.03)})}catch(e){}}
+function fx(el,c){if(!el)return;el.classList.remove(c);void el.offsetWidth;el.classList.add(c)}
+function still(){return window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches}
+const shown=new Set(),cv=new WeakMap();
+function cnt(el,v){const f=cv.get(el)||0;cv.set(el,v);if(f===v||still()){el.textContent=rs(v);return}const t0=performance.now();(function s(t){const k=Math.min(1,(t-t0)/600);el.textContent=rs(Math.round(f+(v-f)*k));if(k<1)requestAnimationFrame(s)})(t0)}
+function alertNew(a){if(seen)a.filter(o=>o.status==="New"&&!seen.has(o.id)).forEach(o=>{note("🔔 New order from "+o.customer+" · "+rs(o.total)+" · "+o.pay+". Open Orders to confirm.");snd("bell");fx($("note"),"shake");fx(document.querySelector("[data-t=ord] span"),"shake");if(navigator.vibrate)navigator.vibrate([200,100,200])});seen=new Set(a.map(o=>o.id))}
+let seenU=null;
+function alertUsers(a){if(seenU)a.filter(u=>!seenU.has(u.phone)).forEach(u=>{note("🆕 New registration: "+u.name+" · "+u.phone);snd("user");fx($("note"),"shake");fx(document.querySelector("[data-t=usr] span"),"shake")});seenU=new Set(a.map(u=>u.phone))}
+function adj(o,sg){(o.items||[]).forEach(i=>{const p=P.find(x=>x.id===i.id);if(p)db.upd("products",p.id,{stock:Math.max(0,p.stock+sg*i.q)}).catch(er)})}
+
+function draw(){
+const live=O.filter(o=>o.status!=="Cancelled"),today=live.filter(o=>day(o.ts));
+const sorted=O.slice().sort((a,b)=>b.ts-a.ts),wait=sorted.filter(o=>o.status==="New");
+cnt($("sales"),today.reduce((a,o)=>a+o.total,0));
+$("stats").innerHTML=[["Orders today",today.length],["Waiting for confirmation",wait.length],["Products",P.length],["Low stock (3 or less)",P.filter(p=>p.stock<=3).length]].map(s=>`<div class="stat"><b>${s[1]}</b><span>${s[0]}</span></div>`).join("");
+$("recent").innerHTML=sorted.slice(0,5).map(o=>`<div class="row"><div class="m"><b>${esc(o.customer)}</b><small>${esc(itx(o))}</small></div><div class="r"><b>${rs(o.total)}</b><small>${esc(o.status)}</small></div></div>`).join("")||empty("No orders yet. They show here when customers order.");
+$("bd").textContent=wait.length;$("bd").hidden=!wait.length;
+document.title=(wait.length?"("+wait.length+") ":"")+"Ugnok Fashion Admin";
+
+if(!$("plist").contains(document.activeElement))
+$("plist").innerHTML=P.slice().sort((a,b)=>String(a.name).localeCompare(String(b.name))).map(p=>`<div class="row col" data-pid="${esc(p.id)}"><div style="display:flex;gap:10px;align-items:center">${p.img?`<img class="th" src="${esc(p.img)}" alt="">`:""}<div class="m"><b>${esc(p.name)}</b><small>${esc(p.cat)} · sells at ${rs(pr(p))}${p.stock<=3?' · <span class="warn">Low stock</span>':""}</small></div></div><div class="edit"><label>Price ₹<input data-k="price" type="number" min="1" value="${+p.price}"></label><label>Stock<input data-k="stock" type="number" min="0" value="${+p.stock}"></label><label>Offer %<input data-k="offer" type="number" min="0" max="90" value="${+p.offer||0}"></label></div><div class="acts"><button class="btn sm" data-pa="save">Save changes</button><label class="btn sm">${p.img?"Change photo":"Add photo"}<input type="file" accept="image/*" data-ph hidden></label><button class="btn sm no" data-pa="del">Delete</button></div></div>`).join("")||empty("No products yet. Add your first one above.");
+
+$("wait").innerHTML=wait.map(o=>{const ok=o.paid||o.pay==="COD",id=esc(o.id);
+return `<div class="row col${shown.has(o.id)?"":" nw"}"><div class="m"><b>${esc(o.customer)}</b><small>${esc(itx(o))}</small><small>${rs(o.total)} · ${esc(o.pay)} · <span class="${ok?"ok":"warn"}">${o.paid?"Paid":o.pay==="COD"?"Pay on delivery":o.pay==="UPI"?"UPI · verify in your bank app":o.pay==="WhatsApp"?"WhatsApp payment · check the chat":"Payment pending"}</span></small><small><a href="tel:${esc(o.phone)}">${esc(o.phone)}</a></small>${o.address?`<small>📍 ${esc(o.address)}</small>`:""}</div><div class="acts">${ok?"":`<button class="btn sm" data-a="paid" data-id="${id}">Mark paid</button>`}<button class="btn sm solid" data-a="ok" data-id="${id}"${ok?"":" disabled"}>Confirm order</button><button class="btn sm no" data-a="no" data-id="${id}">Reject</button></div></div>`}).join("")||empty("No orders waiting. New orders show here after customers place them.");
+
+$("done").innerHTML=sorted.filter(o=>o.status!=="New").map(o=>`<div class="row"><div class="m"><b>${esc(o.customer)}</b><small>${esc(itx(o))}</small><small>${rs(o.total)} · ${esc(o.pay)} · ${fd(o.ts)}</small></div><select style="width:auto" data-oid="${esc(o.id)}" aria-label="Order status">${ST.map(s=>`<option${s===o.status?" selected":""}>${s}</option>`).join("")}</select></div>`).join("")||empty("Confirmed orders show here.");
+
+const C={};live.forEach(o=>{const k=String(o.phone||"").replace(/\D/g,"")||o.customer;(C[k]=C[k]||{n:o.customer,t:o.phone,o:[]}).o.push(o)});
+const tot=c=>c.o.reduce((a,o)=>a+o.total,0),wa=t=>{const d=String(t||"").replace(/\D/g,"");return d.length===10?"91"+d:d};
+$("clist").innerHTML=Object.values(C).sort((a,b)=>tot(b)-tot(a)).map(c=>`<article class="row col"><div class="m"><b>${esc(c.n)}</b><small><a href="tel:${esc(c.t)}">${esc(c.t)}</a> · <a href="https://wa.me/${wa(c.t)}">WhatsApp</a></small><small>${c.o.length} order${c.o.length>1?"s":""} · ${rs(tot(c))} spent</small></div><ul>${c.o.sort((a,b)=>b.ts-a.ts).map(o=>`<li>${fd(o.ts)} · ${esc(itx(o))} · ${rs(o.total)} · ${esc(o.status)}</li>`).join("")}</ul></article>`).join("")||empty("No customers yet. They show here after their first order.");
+const oc={},day1=u=>Date.now()-u.ts<864e5,nu=U.filter(day1).length;O.forEach(o=>{const k=String(o.phone||"").replace(/\D/g,"").slice(-10);oc[k]=(oc[k]||0)+1});
+$("ucount").textContent=U.length+" registered · "+nu+" new in the last 24 hours";$("ub").textContent=nu;$("ub").hidden=!nu;
+$("ulist").innerHTML=U.slice().sort((a,b)=>b.ts-a.ts).map(u=>`<article class="row col${shown.has(u.phone)?"":" nw"}"><div class="m"><b>${esc(u.name)}${day1(u)?' <span class="ok">· New</span>':""}</b><small><a href="tel:${esc(u.phone)}">${esc(u.phone)}</a> · <a href="https://wa.me/${wa(u.phone)}">WhatsApp</a></small><small>${u.gender?esc(u.gender)+" · ":""}📍 ${esc(u.address)}</small><small>Registered ${fdt(u.ts)} · Last login ${fdt(u.last)} · ${u.logins||1} login${(u.logins||1)===1?"":"s"} · ${oc[u.phone]||0} order${(oc[u.phone]||0)===1?"":"s"}</small></div></article>`).join("")||empty("No registrations yet. New sign-ups appear here.");
+wait.forEach(o=>shown.add(o.id));U.forEach(u=>shown.add(u.phone));
+}
+
+function setTab(t){snd("tap");["dash","prod","ord","cus","usr"].forEach(k=>$("t-"+k).hidden=k!==t);document.querySelectorAll("#nav button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.t===t));scrollTo(0,0)}
+function start(){db.on("products",a=>{P=a;draw()},x=>note("Can’t load products: "+x.message,1));db.on("users",a=>{alertUsers(a);U=a;draw()});db.on("orders",a=>{alertNew(a);O=a;draw()},x=>note("Can’t load orders: "+x.message,1))}
+function show(on){$("login").hidden=on;$("app").hidden=!on;$("nav").hidden=!on;$("out").hidden=!on}
+
+const ADMIN_PASS="ugnok123";
+const K={products:"ugnok_products",orders:"ugnok_orders",users:"ugnok_users"},L={};
+const SEED=[["Floral Midi Dress","Women",1299,20],["Festive Silk Kurta Set","Festive",1899],["Oversized Street Tee","Men",699,30],["Pastel Co-ord Set","Women",1599],["Slim Fit Casual Shirt","Men",999,15],["Party Wear Gown","Festive",2499,40],["Denim Jacket","Men",1799],["Everyday Cotton Kurti","Women",799,25]].map((a,i)=>({id:"p"+(i+1),name:a[0],cat:a[1],price:a[2],stock:50,offer:a[3]||0,ts:i}));
+function rd(n){try{return JSON.parse(localStorage.getItem(K[n])||"[]")}catch(e){return[]}}
+function wr(n,a){localStorage.setItem(K[n],JSON.stringify(a))}
+function fire(n){(L[n]||[]).forEach(f=>f(rd(n)))}
+try{if(localStorage.getItem(K.products)===null)wr("products",SEED)}catch(e){}
+db={on:(n,cb)=>{(L[n]=L[n]||[]).push(cb);cb(rd(n))},
+add:(n,d)=>new Promise(r=>{const a=rd(n);a.push({...d,id:"d"+Date.now()+Math.random().toString(36).slice(2,5)});wr(n,a);fire(n);r()}),
+upd:(n,id,d)=>new Promise(r=>{const a=rd(n),x=a.find(y=>y.id===id);if(x)Object.assign(x,d);wr(n,a);fire(n);r()}),
+del:(n,id)=>{wr(n,rd(n).filter(y=>y.id!==id));fire(n);return Promise.resolve()}};
+addEventListener("storage",e=>{if(e.key===K.orders)fire("orders");if(e.key===K.products)fire("products");if(e.key===K.users)fire("users")});
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&started){fire("orders");fire("products");fire("users")}});
+$("snd").textContent=muted?"🔇":"🔊";
+$("snd").addEventListener("click",()=>{muted=muted?0:1;localStorage.setItem("ugnok_mute",JSON.stringify(muted));$("snd").textContent=muted?"🔇":"🔊";if(!muted)snd("tap")});
+function enter(){snd("ok");started=true;show(true);start();note("Demo mode: products and orders are saved in this browser only.")}
+if(sessionStorage.getItem("ugnok_admin")==="1")enter();
+$("lf").addEventListener("submit",e=>{e.preventDefault();if(e.target.elements.pw.value===ADMIN_PASS){sessionStorage.setItem("ugnok_admin","1");enter()}else{$("lerr").textContent="Wrong passcode. Try again.";snd("err");fx($("login"),"shake")}});
+$("out").onclick=()=>{sessionStorage.removeItem("ugnok_admin");location.reload()};
+
+document.addEventListener("click",e=>{
+const t=e.target.closest("#nav button");if(t)return setTab(t.dataset.t);
+if(!db)return;
+const a=e.target.closest("button[data-a]");
+if(a){const o=O.find(x=>x.id===a.dataset.id);if(!o)return;
+if(a.dataset.a==="paid"){snd("add");db.upd("orders",o.id,{paid:true}).catch(er)}
+else if(a.dataset.a==="ok"){if(!(o.paid||o.pay==="COD")){snd("err");return note("Mark the order paid first.",1)}adj(o,-1);db.upd("orders",o.id,{status:"Confirmed"}).then(()=>(snd("ok"),note("Order confirmed."))).catch(er)}
+else db.upd("orders",o.id,{status:"Cancelled"}).then(()=>(snd("rem"),note("Order rejected."))).catch(er);return}
+const b=e.target.closest("button[data-pa]");
+if(b){const row=b.closest("[data-pid]"),id=row.dataset.pid;
+if(b.dataset.pa==="save"){const v={};row.querySelectorAll("input").forEach(i=>v[i.dataset.k]=+i.value||0);db.upd("products",id,v).then(()=>(snd("ok"),note("Product updated."))).catch(er)}
+else if(b.dataset.sure)db.del("products",id).then(()=>(snd("rem"),note("Product deleted."))).catch(er);
+else{b.dataset.sure=1;b.textContent="Tap again to delete"}}
+});
+
+document.addEventListener("change",e=>{const s=e.target;if(s.dataset.ph!==undefined){const id=s.closest("[data-pid]").dataset.pid;if(s.files[0])shrink(s.files[0]).then(img=>db.upd("products",id,{img})).then(()=>(snd("ok"),note("Photo updated."))).catch(er);return}if(!s.dataset.oid||!db)return;const o=O.find(x=>x.id===s.dataset.oid);if(!o)return;
+if(s.value==="Cancelled"&&o.status!=="Cancelled")adj(o,1);
+if(o.status==="Cancelled"&&s.value!=="Cancelled")adj(o,-1);
+db.upd("orders",o.id,{status:s.value}).catch(er)});
+
+$("pf").addEventListener("submit",e=>{e.preventDefault();const f=e.target.elements,price=+f.pp.value;
+if(!(price>0))return note("Enter a price above 0.",1);
+(f.pi.files[0]?shrink(f.pi.files[0]):Promise.resolve("")).then(img=>db.add("products",{name:f.pn.value.trim(),cat:f.pc.value,price,stock:+f.ps.value||0,offer:+f.po.value||0,img,ts:Date.now()})).then(()=>{e.target.reset();(snd("ok"),note("Product added."))}).catch(er)});
+</script>
+</body>
+</html>
